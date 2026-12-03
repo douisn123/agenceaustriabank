@@ -39,8 +39,8 @@ def seed_user(db, user_id=None):
     giro, spar, bonus = uid(), uid(), uid()
     db.accounts.insert_many([
         {"id": giro, "user_id": u, "type": "checking", "name": "Gehaltskonto", "iban": make_iban("AT", "1900012345678901"), "bic": bic, "balance": 70147},
-        {"id": spar, "user_id": u, "type": "savings", "name": "Online-Sparen", "iban": make_iban("AT", "1900098765432101"), "bic": bic, "balance": 412010.01, "rate": 1.75, "goal_name": "Japan-Reise", "goal_amount": 20000.0},
-        {"id": bonus, "user_id": u, "type": "savings", "name": "Bonus-Sparen", "iban": make_iban("AT", "1900055501234501"), "bic": bic, "balance": 300200, "rate": 2.25, "goal_name": "Notgroschen", "goal_amount": 5000.0},
+        {"id": spar, "user_id": u, "type": "savings", "name": "Online-Sparen", "iban": make_iban("AT", "1900098765432101"), "bic": bic, "balance": 912010, "rate": 1.75, "goal_name": "Japan-Reise", "goal_amount": 912010},
+        {"id": bonus, "user_id": u, "type": "savings", "name": "Bonus-Sparen", "iban": make_iban("AT", "1900055501234501"), "bic": bic, "balance": 500200, "rate": 2.25, "goal_name": "Notgroschen", "goal_amount": 500200},
     ])
     db.cards.insert_many([
         {"id": uid(), "user_id": u, "account_id": giro, "kind": "debit", "brand": "Debit Mastercard", "holder": "ALLABAUER SIEGLINDE", "last4": "4829", "expiry": "09/28", "blocked": False, "non_eu": False, "limit_daily": 400, "limit_monthly": 3000},
@@ -94,8 +94,8 @@ def reset_user(db, user_id):
 def update_demo_balances(db):
     account_balances = {
         "Gehaltskonto": 70147,
-        "Online-Sparen": 412010.01,
-        "Bonus-Sparen": 300200,
+        "Online-Sparen": 912010,
+        "Bonus-Sparen": 500200,
     }
 
     user = db.users.find_one({"customer_number": DEMO_CUSTOMER})
